@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.7
+
+- Installing the CLI is a one-time step you start. The Claude plugin directory refused 0.9.6
+  because the skills downloaded and ran the CLI on their own, checked against a sums file fetched
+  at the same time. The README's "Install the CLI" section now carries the commands, with the
+  version and the SHA-256 sum of each release asset pinned in the plugin; you run them in your
+  terminal, or `/starzero:setup` shows them and runs them after your yes. The other skills download
+  nothing: when the CLI is missing they ask you to run that step and stop. CI checks the pinned
+  sums against the release and runs the README's step.
+
 ## 0.9.6
 
 - The plugin no longer describes or briefs AI-generated media. The Claude plugin directory refused
