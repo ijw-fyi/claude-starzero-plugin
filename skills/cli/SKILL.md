@@ -17,6 +17,7 @@ The plugin reaches StarZero through the `starzero` CLI. This skill says where it
 ## Login
 
 - Exit 3 from any command means the browser login was revoked or comes from a CLI before 0.16.0, or the credential is missing, invalid or lacks a scope. Log in again by the procedure in `${CLAUDE_PLUGIN_ROOT}/reference/auth.md` ("Logging in from a skill"), then re-run the command; when that fails, the user runs `/starzero:setup`.
+- The plugin's StarZero MCP connector is a separate, optional route with its own sign-in, for claude.ai chat where there is no shell. It being unauthenticated says nothing about the CLI: the CLI and the skills work without it.
 
 ## Billing
 

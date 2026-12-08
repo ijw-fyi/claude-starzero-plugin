@@ -2,9 +2,10 @@
 
 Upload media to StarZero or import it from video URLs, search transcripts and what is on screen,
 run workflow templates, cut podcast clips, chat with the StarZero agent, and share runs and renders, from
-Claude Code and Cowork. The plugin drives the
+Claude Code, Cowork and claude.ai chat. Where there is a shell, the plugin drives the
 [`starzero` command-line tool](https://github.com/ijw-fyi/starzero-cli-releases) and installs it
-for you.
+for you; on claude.ai chat it offers the StarZero connector, a remote MCP server with the same
+API as tools.
 
 ## Before you start
 
@@ -87,8 +88,8 @@ project timeline, renders and artifacts already hold everything that matters.
 - Nothing else. `ffprobe` is optional and yours to install with your package manager; setup shows
   the line for your system.
 - Hosts contacted: `github.com` and its release downloads for the CLI; StarZero's own API
-  (`api.starzero.ai`) and app (`app.starzero.ai`) for everything the skills do. Your StarZero
-  credential is sent only to StarZero. A playlist, channel or
+  (`api.starzero.ai`) and app (`app.starzero.ai`) for everything the skills do; `mcp.starzero.ai`
+  only where the connector is used. Your StarZero credential is sent only to StarZero. A playlist, channel or
   folder URL you hand the plugin is listed by StarZero's server (`starzero media resolve`), as the
   videos themselves are fetched by StarZero's servers; nothing about the page is fetched from your
   machine.
@@ -110,27 +111,48 @@ project timeline, renders and artifacts already hold everything that matters.
   key. CLI versions
   before 0.8.0 used the OS keychain, and the CLI leaves that item alone: to remove it, delete the
   `starzero-cli` item in Keychain Access (macOS) or the generic credential whose name contains
-  `starzero-cli` in Credential Manager (Windows).
+  `starzero-cli` in Credential Manager (Windows). The connector's sign-in token is separate and
+  lives where your MCP client keeps such tokens: Claude Code's credential store, or claude.ai for
+  chat; disconnecting the connector there ends it.
 - No hooks and no scripts: nothing runs at session start or around a tool call, nothing goes on
   PATH, and the plugin folder holds no program. The skills run the CLI by its path under
   `~/.starzero/bin/`, and the `starzero:cli` skill tells Claude where it is for any StarZero
-  request the other skills leave open. Nothing is installed until the first command runs. No plugin options. No MCP
-  server, remote or local.
+  request the other skills leave open. Nothing is installed until the first command runs. No plugin options. It bundles
+  one remote MCP server, the StarZero connector at `https://mcp.starzero.ai/mcp`, described below;
+  no local MCP server.
+
+## The StarZero connector
+
+The plugin bundles StarZero's remote MCP server as a connector. It exposes the same API as tools
+(libraries, media, search, workflows, podcast clips, renders, chats, artifacts), signs you in
+through your browser when you connect it, and carries its own instructions for the model. It is
+the route for claude.ai chat, where there is no shell.
+
+One login per surface: with a shell, the skills use the CLI and its login, and the connector stays
+disconnected. Claude Code lists it under `/mcp` as `plugin:starzero:starzero` with "needs
+authentication"; that is expected, and connecting it there is harmless but gives you a second
+login to the same account. On claude.ai chat, connect it from the plugin's Connectors tab.
+
+The same server is also listed on its own in the claude.ai directory. When your account already
+has that connector, Claude Code hides the plugin's copy rather than loading the same tools twice.
+On claude.ai chat, if both appear, connect one; both carry the same tools.
 
 ## Other surfaces
 
 - **Cowork**: the plugin installs and the skills work when the session runs on your computer;
-  the browser login works the same way there.
+  the browser login works the same way there. The connector shows on the plugin's Connectors tab
+  and is optional, since the skills use the CLI.
 - **Claude Code cloud sessions** (claude.ai/code): plugins are not loaded there. Install the CLI
   in the environment's setup script and set `STARZERO_API_KEY` as an environment variable or API
   credential; the CLI reads it first.
-- **claude.ai chat**: no shell, so the skills' commands cannot run. The StarZero connector listed
-  in the claude.ai directory is the route there, with its own instructions for the model.
+- **claude.ai chat**: no shell, so the skills' commands cannot run; the StarZero connector is
+  the route, and the model follows the connector's instructions there.
 
 ## Development
 
 ```sh
 claude --plugin-dir .          # load the working tree for one session
+# Opening this repo in Claude Code also offers `.mcp.json` as a project MCP server; approve or skip it.
 claude plugin validate . --strict
 ```
 

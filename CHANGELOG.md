@@ -10,9 +10,6 @@
   footage, treatments, captions, the graphics Claude designs itself, brand kits and library-wide
   analysis. The podcast-clips skill no longer lists `--music`. The agent itself is unchanged; a
   brief of your own words still reaches it as before.
-- The plugin bundles no MCP server. `.mcp.json` pointed at the StarZero connector, whose tool text
-  describes the same features; the connector is listed on its own in the claude.ai directory and is
-  the route for claude.ai chat. With a shell, nothing changes: the skills use the CLI.
 
 ## 0.9.5
 
