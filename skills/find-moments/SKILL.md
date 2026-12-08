@@ -10,7 +10,7 @@ Searches a library for `$ARGUMENTS` in the spoken words or on screen and returns
 
 ## Prerequisites
 
-- This skill runs the `starzero` CLI in the shell. Every `starzero ...` below is run as `$HOME/.starzero/bin/0.18.0/starzero ...` (`starzero.exe` on Windows); nothing is on PATH. When that file is missing, install it with the commands in `${CLAUDE_PLUGIN_ROOT}/reference/install.md`. Without a shell (claude.ai chat), the plugin's StarZero connector offers the same API as tools and carries its own instructions; the commands in this skill apply where a shell exists.
+- This skill runs the `starzero` CLI in the shell. Every `starzero ...` below is run as `$HOME/.starzero/bin/0.18.0/starzero ...` (`starzero.exe` on Windows); nothing is on PATH. When that file is missing, the user installs it: say so, point them to `/starzero:setup`, which shows the README's one-time install step and runs it after their yes, and stop until the file is there. Without a shell (claude.ai chat), the plugin's StarZero connector offers the same API as tools and carries its own instructions; the commands in this skill apply where a shell exists.
 - Exit 3 from any command means the browser login was revoked or comes from a CLI before 0.16.0, or the credential is missing, invalid or lacks a scope. Log in again by the procedure in `${CLAUDE_PLUGIN_ROOT}/reference/auth.md` ("Logging in from a skill"), then re-run the command; when that fails, the user runs `/starzero:setup`.
 
 ## Steps
@@ -37,7 +37,7 @@ The only billed command here is `starzero output render ... --no-watermark`: cur
 
 1. Run `starzero credits` (free), then state the exact command, what it bills ("a clean render of N seconds", N being the summed clip lengths; `durationSeconds` of a watermarked trial is the same number) and `creditsLeft`.
 2. Ask once, in words, and wait for the answer: one question that carries the command, the billing and the balance ("Clean render of 42 s of clips, about 175 credits, 12,400 left. Go ahead?"). The user can waive this question for the session (`credits.md`, "Waiving the question"); the statement in step 1 still comes first. The Bash call's `description` repeats the billing line, for example `Clean render of 42 s of clips (billed; 12,400 credits left)`.
-3. Run it once, after the yes. Exit 6 cancelled it; a second run is a second bill and is asked about again.
+3. Run the render once, after the yes. Exit 6 cancelled it; a second run is a second bill and is asked about again.
 
 Every other command in this skill is free, with the search caveat above.
 
@@ -62,7 +62,7 @@ Every other command in this skill is free, with the search caveat above.
 | exit 1 with an API code such as `NO_ACCESS_TO_LIBRARY` | the key cannot see that library; this is an API refusal, not exit 3 | pick a library from `library list` |
 | exit 6 on `output render` | the wait ended early and the render was cancelled | re-run in the background; a clean render needs a fresh yes |
 | `media list` slow | the whole library is fetched per call | filter with `--folder`, `--name`, `--status` before paging |
-| `curl -o` returns 404 or 403 | the signed URL expired | run `media url` or `output render` again |
+| `curl -o` returns 404 or 403 | the signed URL expired | get a fresh URL from `media url` or `output render` |
 
 ## Reference files
 

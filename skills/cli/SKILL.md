@@ -1,6 +1,6 @@
 ---
 name: cli
-description: 'Where the starzero CLI is and how it is run: the CLI is not on PATH; run it as $HOME/.starzero/bin/0.18.0/starzero, and this skill installs it there when it is missing. Use for any StarZero or starzero request that no other starzero skill covers, and before any bare `starzero` command, such as "which starzero version is installed", "list my libraries", "show my chats", "what can starzero do", or a starzero command the user names.'
+description: 'Where the starzero CLI is and how it is run: the CLI is not on PATH; run it as $HOME/.starzero/bin/0.18.0/starzero, and /starzero:setup installs it there, after the user says yes, when it is missing. Use for any StarZero or starzero request that no other starzero skill covers, and before any bare `starzero` command, such as "which starzero version is installed", "list my libraries", "show my chats", "what can starzero do", or a starzero command the user names.'
 ---
 
 # The starzero CLI
@@ -10,7 +10,7 @@ The plugin reaches StarZero through the `starzero` CLI. This skill says where it
 ## Where it is
 
 - Every `starzero ...` command is run as `$HOME/.starzero/bin/0.18.0/starzero ...` (`starzero.exe` on Windows; `$STARZERO_CONFIG_DIR` replaces `$HOME/.starzero` when it is set). Nothing puts it on PATH, so a bare `starzero` fails, and a `starzero` found elsewhere on the machine is another install, not the plugin's.
-- When that file is missing, install it with the commands in `${CLAUDE_PLUGIN_ROOT}/reference/install.md`: the release asset for this machine from GitHub, checked against the release's `SHA256SUMS`, unpacked into the version folder. The plugin itself holds no program.
+- When that file is missing, the user installs it: `/starzero:setup` shows the one-time step under "Install the CLI" in `${CLAUDE_PLUGIN_ROOT}/README.md`, which pins the version and the checksum of each release asset, and runs it after their yes; or they run that step in their own terminal. The plugin itself holds no program, and the skills download nothing on their own.
 - A command meant for the user's own terminal carries that absolute path.
 - `starzero --help` lists the command groups; `starzero <group> --help` lists each group's commands. `${CLAUDE_PLUGIN_ROOT}/reference/cli-conventions.md` explains exit codes and output shapes: exit codes decide, stdout informs.
 

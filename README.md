@@ -3,8 +3,8 @@
 Upload media to StarZero or import it from video URLs, search transcripts and what is on screen,
 run workflow templates, cut podcast clips, chat with the StarZero agent, and share runs and renders, from
 Claude Code, Cowork and claude.ai chat. Where there is a shell, the plugin drives the
-[`starzero` command-line tool](https://github.com/ijw-fyi/starzero-cli-releases) and installs it
-for you; on claude.ai chat it offers the StarZero connector, a remote MCP server with the same
+[`starzero` command-line tool](https://github.com/ijw-fyi/starzero-cli-releases), which you
+install once with the step below; on claude.ai chat it offers the StarZero connector, a remote MCP server with the same
 API as tools.
 
 ## Before you start
@@ -22,17 +22,52 @@ claude plugin marketplace add ijw-fyi/claude-starzero-plugin
 claude plugin install starzero@starzero
 ```
 
+## Install the CLI
+
+The plugin ships no program. The `starzero` CLI is one binary published at
+[ijw-fyi/starzero-cli-releases](https://github.com/ijw-fyi/starzero-cli-releases), and this is the
+one-time step that installs it. The plugin pins version 0.18.0 and the SHA-256 sum of each release
+asset, both written in the commands below; a plugin update that moves the pin asks you to run the
+step again for the new version. Run the commands in your terminal (Git Bash on Windows), or run
+`/starzero:setup` in Claude Code, which shows you these same commands and runs them after your yes.
+The skills never download anything on their own.
+
+```sh
+v=0.18.0; base="https://github.com/ijw-fyi/starzero-cli-releases/releases/download/v$v"
+dir="${STARZERO_CONFIG_DIR:-$HOME/.starzero}/bin/$v"
+case "$(uname -s)-$(uname -m)" in
+  Linux-x86_64) asset=starzero-linux-x64.tar.gz; sum=37c2c07d5608534285df9068c494bb2d1e064f8af9f1339932050381d06ec44b ;;
+  Linux-aarch64|Linux-arm64) asset=starzero-linux-arm64.tar.gz; sum=9d07031f3ef70de11918443f6bb3b589bc8dca180f4f070319283e9b84e43444 ;;
+  Darwin-arm64) asset=starzero-darwin-arm64.tar.gz; sum=caa1182e6f95dfe2cc1fa6be4d787fce9c27b80019607ece54100c94d6907826 ;;
+  MINGW*|MSYS*|CYGWIN*) asset=starzero-windows-x64.zip; sum=e7bb3b6225e84dfd89d5a9abca9620ac4315805f0689a2a538f9b44635fd8c64 ;;
+  *) echo "starzero has no build for $(uname -s)-$(uname -m)"; false ;;
+esac \
+&& tmp=$(mktemp -d) \
+&& curl -fsSL --retry 3 -o "$tmp/$asset" "$base/$asset" \
+&& echo "$sum  $tmp/$asset" | if command -v sha256sum >/dev/null; then sha256sum -c -; else shasum -a 256 -c -; fi \
+&& mkdir -p "$dir" \
+&& case "$asset" in *.zip) unzip -qo "$tmp/$asset" -d "$dir" || tar -xf "$tmp/$asset" -C "$dir" ;; *) tar -xzf "$tmp/$asset" -C "$dir" ;; esac \
+&& chmod +x "$dir"/starzero* && rm -rf "$tmp" && "$dir/starzero" --version
+```
+
+The commands download the release asset for your machine, about 40 MB, from GitHub, check it
+against the pinned sum, unpack it into `~/.starzero/bin/0.18.0/` (`$STARZERO_CONFIG_DIR/bin/0.18.0/`
+when that variable is set) and print the version. A failed step names the URL or the file, and
+nothing is installed. The CLI is not put on PATH: the skills run it by that path, and a `starzero`
+found elsewhere on your machine is another install. A version folder left by an earlier plugin
+stays until you delete it.
+
 Then, in a Claude Code session:
 
 ```
 /starzero:setup
 ```
 
-Asking for a StarZero job straight away works too: the skill that takes it installs the CLI and
-logs you in when needed.
+Asking for a StarZero job straight away works too once the CLI is installed: the skill that takes
+it logs you in when needed. Without the CLI, it asks you to run the step above and stops.
 
-Setup downloads the CLI on first use, asks you to install `ffprobe` if you want upload estimates, then
-logs you in: a browser tab opens on the StarZero login page, and the CLI stores the resulting token in
+Setup checks the CLI (and offers the install step above when it is missing), asks you to install
+`ffprobe` if you want upload estimates, then logs you in: a browser tab opens on the StarZero login page, and the CLI stores the resulting token in
 `~/.starzero/credentials`, owner-only. Nothing is pasted into the chat. A browser login renews itself; any
 skill logs you in again if it ever ends, and a login made with a CLI before 0.16.0 asks for that once.
 On a machine without a browser, setup gives you a URL to open on any device and asks for the
@@ -81,10 +116,10 @@ project timeline, renders and artifacts already hold everything that matters.
 
 - The `starzero` CLI, about 40 MB, from
   [ijw-fyi/starzero-cli-releases](https://github.com/ijw-fyi/starzero-cli-releases) on GitHub, at
-  the version pinned in `reference/install.md`, verified against the release's `SHA256SUMS`
-  before it runs. The plugin ships no program: the skills run the download commands written in
-  that file. It is stored in `~/.starzero/bin/<version>/` (or
-  `$STARZERO_CONFIG_DIR/bin/<version>/`). A plugin update may move the pin.
+  the version and SHA-256 sums pinned under "Install the CLI" above, in the one-time step you
+  start. The plugin ships no program and the skills download nothing. It is stored in
+  `~/.starzero/bin/<version>/` (or `$STARZERO_CONFIG_DIR/bin/<version>/`). A plugin update may
+  move the pin, and the step is then run again.
 - Nothing else. `ffprobe` is optional and yours to install with your package manager; setup shows
   the line for your system.
 - Hosts contacted: `github.com` and its release downloads for the CLI; StarZero's own API
@@ -158,13 +193,14 @@ claude plugin validate . --strict
 
 CI (`.github/workflows/ci.yml`) validates the manifests, checks that the tree holds no script or
 file type the plugin directory refuses, that the skills name the CLI version `reference/install.md`
-pins, and runs that file's install commands in a temp HOME.
+pins, that the sums pinned under "Install the CLI" are the ones in the release's `SHA256SUMS`, and
+runs the README's install step in a temp HOME.
 
-Bumping the CLI: change the version in `reference/install.md` (the sentence and the snippet) and in
-every skill's prerequisites line, run the installed CLI's `--help` to review new commands, update the
+Bumping the CLI: change the version in `reference/install.md` and in the README's install step,
+with the four sums from the new release's `SHA256SUMS`, and in every skill's prerequisites line, run the installed CLI's `--help` to review new commands, update the
 skills and `reference/` docs that mention them, bump the plugin version in both manifests, add a
 CHANGELOG entry, tag `vX.Y.Z`.
 
 ## License
 
-MIT. The `starzero` CLI is downloaded at run time under its own licence.
+MIT. The `starzero` CLI is installed by you, under its own licence.
