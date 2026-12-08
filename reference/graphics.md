@@ -15,10 +15,10 @@ When a browser tool is available in the session, open each SVG once to check it 
 
 ## The handoff, one turn
 
-All files go on one `starzero chat send <chatId> --file <a.svg> <b.svg> <c.mp4> --message-file <brief>`. The brief is the placement list, in the timeline's own terms, and asks the agent to place the attached files as they are, since it has a graphics generator of its own and would otherwise make its version of a described lower-third:
+All files go on one `starzero chat send <chatId> --file <a.svg> <b.svg> <c.mp4> --message-file <brief>`. The brief is the placement list, in the timeline's own terms, and asks the agent to place the attached files as they are, so that it does not make its own version of a described lower-third:
 
 ```
-Place the attached graphics as they are, without regenerating them:
+Place the attached graphics as they are, unchanged:
 - intro.mp4: full-frame clip at the start, 6 s, before the first interview clip.
 - lower-third-ana.svg: overlay, over the first 5 s of each clip where Ana speaks, bottom-left, about a third of the frame wide, fade in and out 0.3 s.
 - badge.svg: overlay, top-right corner, 12% of the frame wide, for the whole video.

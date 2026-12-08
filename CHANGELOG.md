@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.9.6
+
+- The plugin no longer describes or briefs AI-generated media. The Claude plugin directory refused
+  0.9.5 under its rule against software that generates video, images or audio with AI models, and
+  the chat skill told Claude what to ask the StarZero agent for: text-to-video clips, generated
+  images, voiceover, music and sound effects. Those passages are gone from the chat skill, the
+  README, `reference/renders.md` and `reference/graphics.md`; the chat skill covers edits of library
+  footage, treatments, captions, the graphics Claude designs itself, brand kits and library-wide
+  analysis. The podcast-clips skill no longer lists `--music`. The agent itself is unchanged; a
+  brief of your own words still reaches it as before.
+
 ## 0.9.5
 
 - The plugin ships no program. The Claude plugin directory accepts a script, or any file that is
