@@ -20,12 +20,12 @@ jobs:
           claude plugin validate . --strict
           claude plugin validate .claude-plugin/plugin.json --strict
       - name: The tree holds only what the plugin directory accepts
-        # Markdown, text, JSON, YAML and the listed image types; nothing that starts with #!
+        # Markdown, text, JSON and YAML; no image, since the directory wants an update's images unchanged or absent; nothing that starts with #!
         run: |
           status=0
           for f in $(git ls-files); do
             case "$f" in
-              *.md|*.txt|*.json|*.yml|*.yaml|*.png|*.jpg|*.jpeg|*.gif|*.webp|*.ico|LICENSE|.gitignore) ;;
+              *.md|*.txt|*.json|*.yml|*.yaml|LICENSE|.gitignore) ;;
               *) echo "$f: not a file type the plugin directory accepts"; status=1 ;;
             esac
             if [ "$(head -c 2 "$f")" = "#!" ]; then echo "$f: starts with #!"; status=1; fi
