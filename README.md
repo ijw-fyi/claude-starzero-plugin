@@ -102,8 +102,8 @@ and clean (`--no-watermark`) renders spend StarZero credits. Before each one, Cl
 bills and your balance (uploads show the dry-run estimate, for example "about 48 credits, of
 12,400 left"; imports have no estimate, and the server refuses a batch it cannot cover before
 billing anything) and asks whether to go ahead. To skip the question, say so ("go ahead without
-asking") and it stays skipped for the rest of the session; a line in your `CLAUDE.md` makes that
-permanent. Claude still tells you the cost
+asking") and it stays skipped for the rest of the session; a line in your own instructions file for Claude
+makes that permanent. Claude still tells you the cost
 before each billed command, and still asks about decisions that change what runs, such as
 starting a second run while one is active. One billed step gets no question of its own: when a
 chat with the StarZero agent has grown so far that the server asks for its history to be folded

@@ -36,7 +36,7 @@ Workflow runs and podcast-clip runs draw on the same balance as they go. Two run
 
 ## Waiving the question
 
-The user can waive the question: "go ahead without asking", "skip the credit confirmations", or a line to that effect in their CLAUDE.md. That holds for the rest of the session, or until they say otherwise; a CLAUDE.md line holds across sessions. With the question waived, the statement in step 1 still comes before each billed command, and the decisions from step 2 (an active run, skipped validation, `--force`, `--skip-credit-check`) are still asked, since those change what runs, not whether it bills.
+The user can waive the question: "go ahead without asking", "skip the credit confirmations", or a line to that effect in their own instructions file for Claude. That holds for the rest of the session, or until they say otherwise; a line in that file holds across sessions. With the question waived, the statement in step 1 still comes before each billed command, and the decisions from step 2 (an active run, skipped validation, `--force`, `--skip-credit-check`) are still asked, since those change what runs, not whether it bills.
 
 ## Warnings that still bill
 
