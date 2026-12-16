@@ -1,10 +1,10 @@
 # The CLI on this machine
 
-The plugin ships no program. The `starzero` CLI is one binary published at https://github.com/ijw-fyi/starzero-cli-releases, and the user installs it once with the step under "Install the CLI" in `${CLAUDE_PLUGIN_ROOT}/README.md`, which pins the version and the SHA-256 sum of each release asset. The pinned version is 0.18.0.
+The plugin ships no program. The `starzero` CLI is one binary published at https://github.com/ijw-fyi/starzero-cli-releases, and the user installs it once with the step under "Install the CLI" in `${CLAUDE_PLUGIN_ROOT}/README.md`, which pins the version and the SHA-256 sum of each release asset. The pinned version is 0.23.1.
 
 ## Where it lives
 
-`$HOME/.starzero/bin/0.18.0/starzero` (`starzero.exe` on Windows); `$STARZERO_CONFIG_DIR` replaces `$HOME/.starzero` when it is set. Nothing puts it on PATH, so every command runs it by that path, and a `starzero` found elsewhere on the machine is another install, not the plugin's. The file being there means it is installed. A version folder left by an earlier plugin stays until the user deletes it.
+`$HOME/.starzero/bin/0.23.1/starzero` (`starzero.exe` on Windows); `$STARZERO_CONFIG_DIR` replaces `$HOME/.starzero` when it is set. Nothing puts it on PATH, so every command runs it by that path, and a `starzero` found elsewhere on the machine is another install, not the plugin's. The file being there means it is installed. A version folder left by an earlier plugin stays until the user deletes it.
 
 ## When it is missing
 
