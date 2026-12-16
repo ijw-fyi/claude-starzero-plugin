@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.9.9
+
+- CLI 0.23.1 (from 0.18.0): the install step in the README pins the new version and its four
+  sums. What the skills say changes with it:
+  - `starzero help` answers a question in words, prints one of the CLI's own documents, or a
+    command's help; the cli skill sends "what can starzero do" there.
+  - `starzero upgrade` exists and the daily `update:` line now names it; the skills leave both
+    alone, since the plugin pins the version and the checksums.
+  - `media import --items <file>` takes a saved `media resolve --json` output or a JSON file of
+    items, so a long list goes in one command; `media resolve` hands back that form past ten
+    URLs. A rate-limited request is waited out for up to a minute, then exits 1 `RATE_LIMITED`.
+  - `output share` links last 31 days by default and at most; `artifact url` prints a public
+    link with no expiry.
+  - `chat create --settings <file>` runs one chat on its own settings, and `chat settings` shows
+    the account's in that shape.
+  - Write-only skills: `write-only: true` in the frontmatter; `skill get` and `skill pull` of one
+    exit 5 `SKILL_WRITE_ONLY`.
+  - The flags that take a JSON file read stdin when given `-`.
+
 ## 0.9.8
 
 - The plugin ships no image. The Claude plugin directory keeps an update's images as they were in

@@ -13,9 +13,9 @@ Every view with outputs sets `next.url` and `next.share` to the exact commands f
 | --- | --- | --- | --- | --- |
 | `workflow instance share <instanceId>` | one public page for every output of the run, `https://share.starzero.ai/i/<instanceId>`; `--off` takes it back | none | none | the user wants to share a run or its clips |
 | `output url <renderId>` | a signed private URL to the mp4 (`--thumbnail` for the still) | 1 day | 7 days | the user wants to download it, or you pipe it to `curl -o` |
-| `output share <renderId>` | a public share page plus a direct mp4 link, both with an expiry | 7 days | 7 days | the user wants a link to send to someone |
+| `output share <renderId>` | a public share page plus a direct mp4 link, both with an expiry | 31 days | 31 days | the user wants a link to send to someone |
 
-JSON shapes: `instance share` returns `{ "instanceId", "shared", "page", "status", "isDone" }` (`page` is null after `--off`); `url` returns `{ "renderId", "file", "url", "expiresInSeconds" }`; `share` returns `{ "renderId", "page", "video", "expiresAt" }`. `--expires` takes seconds, up to 604800; a larger value is a usage error.
+JSON shapes: `instance share` returns `{ "instanceId", "shared", "page", "status", "isDone" }` (`page` is null after `--off`); `url` returns `{ "renderId", "file", "url", "expiresInSeconds" }`; `share` returns `{ "renderId", "page", "video", "expiresAt" }`. `--expires` takes seconds: up to 604800 (7 days) for `url`, up to 2678400 (31 days) for `share`; a larger value is a usage error.
 
 The run page is the route for "share the run" and "share the clips": a podcast run is an instance, so it is shared the same way. Sharing a run that is still going warns that the page fills in as outputs land; sharing a shared run changes nothing and prints the same page. A chat's renders belong to no run, so `output share` is their share route. All three commands are free.
 
@@ -35,4 +35,4 @@ None of these links contains the API key, so all are safe to paste.
 - Render ids come from a view in this session. An id from memory or from the user's typing is the usual reason a link fails with a 404.
 - `outputs 0/n` on an instance view means the run is not finished or its branches failed; go back to `waiting.md` before asking for links.
 - A UUID row in `chat renders` is a legacy video the CLI cannot serve; the user opens that one in the app.
-- Artifacts are not renders. `artifact url <type>/<id>` gives a presigned URL for a file a chat used or produced: an uploaded image or document, an `svg` handed over for placement, a `motion-graphics` overlay the agent rendered; `artifact list` shows each file's type. A render is the compiled output. Use `chat renders` for the videos and `artifact list --chat <id>` for everything else.
+- Artifacts are not renders. `artifact url <type>/<id>` gives a public download link, with no expiry, for a file a chat used or produced: an uploaded image or document, an `svg` handed over for placement, a `motion-graphics` overlay the agent rendered; `artifact list` shows each file's type. The link stays valid until the artifact is deleted, so there is nothing to renew. A render is the compiled output. Use `chat renders` for the videos and `artifact list --chat <id>` for everything else.

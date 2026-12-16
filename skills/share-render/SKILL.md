@@ -10,7 +10,7 @@ Hands StarZero output over as a link. A workflow or podcast run is shared whole:
 
 ## Prerequisites
 
-- This skill runs the `starzero` CLI in the shell. Every `starzero ...` below is run as `$HOME/.starzero/bin/0.18.0/starzero ...` (`starzero.exe` on Windows); nothing is on PATH. When that file is missing, the user installs it: say so, point them to `/starzero:setup`, which shows the README's one-time install step and runs it after their yes, and stop until the file is there. Without a shell (claude.ai chat), the plugin's StarZero connector offers the same API as tools and carries its own instructions; the commands in this skill apply where a shell exists.
+- This skill runs the `starzero` CLI in the shell. Every `starzero ...` below is run as `$HOME/.starzero/bin/0.23.1/starzero ...` (`starzero.exe` on Windows); nothing is on PATH. When that file is missing, the user installs it: say so, point them to `/starzero:setup`, which shows the README's one-time install step and runs it after their yes, and stop until the file is there. Without a shell (claude.ai chat), the plugin's StarZero connector offers the same API as tools and carries its own instructions; the commands in this skill apply where a shell exists.
 - Exit 3 from any command means the browser login was revoked or comes from a CLI before 0.16.0, or the credential is missing, invalid or lacks a scope. Log in again by the procedure in `${CLAUDE_PLUGIN_ROOT}/reference/auth.md` ("Logging in from a skill"), then re-run the command; when that fails, the user runs `/starzero:setup`.
 
 ## Steps
@@ -23,13 +23,13 @@ Hands StarZero output over as a link. A workflow or podcast run is shared whole:
 2. Every view with outputs sets `next.url` and `next.share` to the exact commands for the first render; run those verbatim, and substitute the render id for the other outputs. A finished run that is not shared also sets `next.shareRun` to its `workflow instance share` command.
 3. Choose the command by purpose:
    - The run or its clips ("share the run", "share the clips", "send them the outputs"): `starzero workflow instance share <instanceId>` prints `page` (the run's public page, `https://share.starzero.ai/i/<instanceId>`), `shared` and `status`. The page shows every output of the run, has no expiry and stays public until `starzero workflow instance share <instanceId> --off`, after which it no longer shows the run. A run that is still going is shared at once, with a warning that the page fills in as outputs land; `next.shareRun` appears only on a finished run, so a user who wants a complete page is served by `instance watch` first, then `instance share`. Sharing a run that is already shared prints the same page again.
-   - A link to one render to send to someone, or a link that expires: `starzero output share <renderId>` prints `page` (the public share page), `video` (the direct mp4) and `expiresAt`. Default and maximum expiry 7 days; `--expires <seconds>` shortens it. A chat's renders belong to no run, so this is their share route.
+   - A link to one render to send to someone, or a link that expires: `starzero output share <renderId>` prints `page` (the public share page), `video` (the direct mp4) and `expiresAt`. Default and maximum expiry 31 days; `--expires <seconds>` shortens it. A chat's renders belong to no run, so this is their share route.
    - A download or a private link: `starzero output url <renderId>` prints `url` and `expiresInSeconds`. Default expiry 1 day, `--expires <seconds>` up to 7 days; `--thumbnail` returns the webp still instead of the mp4. Download with `curl -o <file> "<url>"`.
    - See `starzero output share --help` and `starzero output url --help` for the rest.
 4. None of these links contains the API key; all are safe to paste. All three commands are free.
 5. An expired link: run the same `output share` or `output url` command again; each run signs a fresh link. The run page does not expire: a run page that stopped showing the run was taken back with `--off`, and `instance get` shows `shared: false`.
 6. A temporary render from `output render` has only the URL the command printed (valid about a day); it has no record, so `output url` and `output share` cannot serve it. Download it with `curl -o` while the URL is valid, or run the same `output render` command again for a fresh one (watermarked is free).
-7. Files a chat used or produced are artifacts, not renders: `starzero artifact list --chat <chatId>` lists them and `starzero artifact url <type>/<id>` prints their presigned URL.
+7. Files a chat used or produced are artifacts, not renders: `starzero artifact list --chat <chatId>` lists them and `starzero artifact url <type>/<id>` prints a public download link with no expiry, valid until the artifact is deleted.
 
 ## Billing
 
@@ -48,7 +48,7 @@ Hands StarZero output over as a link. A workflow or podcast run is shared whole:
 | Symptom | Meaning | What to do |
 | --- | --- | --- |
 | exit 3 | browser login revoked or from a CLI before 0.16.0, or credential missing, invalid or lacking a scope | log in again (`auth.md`), then re-run |
-| exit 2, `--expires` rejected | the value is above 604800 seconds | lower it; 7 days is the maximum |
+| exit 2, `--expires` rejected | the value is above 2678400 seconds on `share`, or above 604800 on `url` | lower it; 31 days is the `share` maximum and 7 days the `url` maximum |
 | exit 2, id of the wrong shape | the render id is not 24-hex | take it from `outputs[].renderId` or `chat renders` |
 | the link 404s at the storage URL | no render exists under that id | locate the id in a view from this session and sign again |
 | `outputs 0/n` on an instance view | the run is not finished or its branches failed | read `waiting.md`; `workflow instance watch <instanceId>` first, then `instance get` |

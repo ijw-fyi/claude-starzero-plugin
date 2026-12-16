@@ -26,20 +26,20 @@ claude plugin install starzero@starzero
 
 The plugin ships no program. The `starzero` CLI is one binary published at
 [ijw-fyi/starzero-cli-releases](https://github.com/ijw-fyi/starzero-cli-releases), and this is the
-one-time step that installs it. The plugin pins version 0.18.0 and the SHA-256 sum of each release
+one-time step that installs it. The plugin pins version 0.23.1 and the SHA-256 sum of each release
 asset, both written in the commands below; a plugin update that moves the pin asks you to run the
 step again for the new version. Run the commands in your terminal (Git Bash on Windows), or run
 `/starzero:setup` in Claude Code, which shows you these same commands and runs them after your yes.
 The skills never download anything on their own.
 
 ```sh
-v=0.18.0; base="https://github.com/ijw-fyi/starzero-cli-releases/releases/download/v$v"
+v=0.23.1; base="https://github.com/ijw-fyi/starzero-cli-releases/releases/download/v$v"
 dir="${STARZERO_CONFIG_DIR:-$HOME/.starzero}/bin/$v"
 case "$(uname -s)-$(uname -m)" in
-  Linux-x86_64) asset=starzero-linux-x64.tar.gz; sum=37c2c07d5608534285df9068c494bb2d1e064f8af9f1339932050381d06ec44b ;;
-  Linux-aarch64|Linux-arm64) asset=starzero-linux-arm64.tar.gz; sum=9d07031f3ef70de11918443f6bb3b589bc8dca180f4f070319283e9b84e43444 ;;
-  Darwin-arm64) asset=starzero-darwin-arm64.tar.gz; sum=caa1182e6f95dfe2cc1fa6be4d787fce9c27b80019607ece54100c94d6907826 ;;
-  MINGW*|MSYS*|CYGWIN*) asset=starzero-windows-x64.zip; sum=e7bb3b6225e84dfd89d5a9abca9620ac4315805f0689a2a538f9b44635fd8c64 ;;
+  Linux-x86_64) asset=starzero-linux-x64.tar.gz; sum=9bdfd86ae2b48f2d388b7b7afda1f21584bd7f1175ca7d2029bc7ea8f4aea03f ;;
+  Linux-aarch64|Linux-arm64) asset=starzero-linux-arm64.tar.gz; sum=a49aaca71b4a550de764b958222d19fd7f15c17210eeba829baf0f9f7ccec403 ;;
+  Darwin-arm64) asset=starzero-darwin-arm64.tar.gz; sum=cfefeaf44372a21753b60c5e8ce65d886c32187d13333ee9ddfcdc505efe6cf5 ;;
+  MINGW*|MSYS*|CYGWIN*) asset=starzero-windows-x64.zip; sum=7ac5f2971a6dffc1f7fc2b26f4b53819c171ce8805f421c8994d5895a02b5b7a ;;
   *) echo "starzero has no build for $(uname -s)-$(uname -m)"; false ;;
 esac \
 && tmp=$(mktemp -d) \
@@ -51,7 +51,7 @@ esac \
 ```
 
 The commands download the release asset for your machine, about 40 MB, from GitHub, check it
-against the pinned sum, unpack it into `~/.starzero/bin/0.18.0/` (`$STARZERO_CONFIG_DIR/bin/0.18.0/`
+against the pinned sum, unpack it into `~/.starzero/bin/0.23.1/` (`$STARZERO_CONFIG_DIR/bin/0.23.1/`
 when that variable is set) and print the version. A failed step names the URL or the file, and
 nothing is installed. The CLI is not put on PATH: the skills run it by that path, and a `starzero`
 found elsewhere on your machine is another install. A version folder left by an earlier plugin
@@ -135,8 +135,10 @@ project timeline, renders and artifacts already hold everything that matters.
   in your environment turns it off.
 - Once a day, before a command runs, the CLI asks GitHub's releases page for the newest
   `starzero` release (one request) and notes the answer in `~/.starzero/update-check.json`. When
-  the pinned version is behind, it prints one `update:` line on stderr; Claude is told to leave
-  that line alone, since a plugin update moves the pin. `DO_NOT_TRACK=1`, or a set `CI`, turns
+  the pinned version is behind, it prints one `update:` line on stderr that ends in `run starzero
+  upgrade`; Claude is told to leave that line alone and run no upgrade, since a plugin update
+  moves the pin and the sums together, and an in-place upgrade would put a binary this README
+  does not pin into the version folder. `DO_NOT_TRACK=1`, or a set `CI`, turns
   the check off; `--help` and `--version` never check.
 - Your StarZero credential lives in `~/.starzero/credentials` (or under `$STARZERO_CONFIG_DIR`), one line
   with mode 0600, on every platform; on macOS and Linux the CLI refuses the file when other users
