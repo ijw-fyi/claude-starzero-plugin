@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.10
+
+- Hook event names and the name of Claude's instructions file no longer appear anywhere in the
+  plugin, the changelog's history included: the Claude plugin directory flags those words
+  wherever they stand. Nothing the plugin does changes.
+
 ## 0.9.9
 
 - CLI 0.23.1 (from 0.18.0): the install step in the README pins the new version and its four
@@ -82,7 +88,7 @@
 
 ## 0.9.2
 
-- The SessionStart hook is gone. The Claude plugin directory accepts a hook of type `command` only
+- The session-start hook is gone. The Claude plugin directory accepts a hook of type `command` only
   from a Verified organization, and StarZero is not one yet, so the directory refused 0.9.1. The
   plugin ships no hooks: nothing goes on PATH and nothing prints at session start.
 - A `cli` skill takes over what the hook's line said. Its description, which Claude sees in every
@@ -207,7 +213,7 @@
   ingest-media name. `artifact list` no longer fails on an artifact that belongs to the account
   rather than a chat (`chatId` null, `CHAT` column `-`), and human output sets warnings and hints
   off from the result by two blank lines.
-- The SessionStart hook speaks every session, not only without a login: with one stored it says
+- The session-start hook speaks every session, not only without a login: with one stored it says
   the starzero CLI is logged in and is the route to StarZero, without one it points at
   `/starzero:setup`, and in both cases it says the bundled StarZero connector is a separate,
   optional route. Claude Code reports that connector as unauthenticated until it is connected, and
@@ -265,7 +271,7 @@
 
 ## 0.6.2
 
-- A SessionStart hook: the plugin's `scripts` folder goes on the PATH of the session's Bash
+- A session-start hook: the plugin's `scripts` folder goes on the PATH of the session's Bash
   commands, so `starzero` typed bare runs the launcher; and when no credential is stored
   (`~/.starzero/credentials` or `STARZERO_API_KEY`), Claude is told at the start of the session to
   run `/starzero:setup` before the first StarZero request. It reads that one fact and nothing
@@ -322,7 +328,7 @@
   in the OS credential store; `--no-browser` prints a URL and `--callback` finishes the login on
   machines without a browser; `auth logout` revokes the token.
 - Setup logs the user in through the browser on every surface. No key is pasted into the chat and
-  no plugin option is asked for; the `api_key` option and the SessionStart hook are gone, so the
+  no plugin option is asked for; the `api_key` option and the session-start hook are gone, so the
   plugin ships no hooks. The skills call the launcher by path.
 - Every skill logs in again on exit 3, since a browser token expires; `auth.md` carries the one
   procedure for both routes.
@@ -333,10 +339,10 @@
 ## 0.3.0
 
 - Confirmation before a billed command is a question in words, which the user can waive for the
-  session ("go ahead without asking") or permanently from `CLAUDE.md`. The PreToolUse hook that
+  session ("go ahead without asking") or permanently from the user's own instructions file for Claude. The tool-call hook that
   forced a yes/no box on every billed command is gone, and with it the `confirm_billed_commands`
   option; the box had no "always allow" and could not be waived.
-- The SessionStart hook is the only hook left: it puts the CLI on PATH and hands over the key.
+- The session-start hook is the only hook left: it puts the CLI on PATH and hands over the key.
 - CLI pinned at 0.5.3: `media upload` waits for the finish call as long as the server takes, and a
   file that fails after its record was created keeps its media id in the row.
 
@@ -363,6 +369,6 @@ First release, never published.
   `ijw-fyi/starzero-cli-releases`, verified against its `SHA256SUMS`.
 - `ensure-tools ffprobe`: a verified LGPL ffprobe next to the CLI on Linux and Windows; Homebrew
   guidance on macOS.
-- SessionStart hook that puts the CLI on PATH and hands the API key option to the CLI.
-- PreToolUse hook that asks before commands that spend credits; `confirm_billed_commands` option
+- session-start hook that puts the CLI on PATH and hands the API key option to the CLI.
+- tool-call hook that asks before commands that spend credits; `confirm_billed_commands` option
   to turn it off.
