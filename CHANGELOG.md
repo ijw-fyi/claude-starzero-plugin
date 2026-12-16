@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.8
+
+- The plugin ships no image. The Claude plugin directory keeps an update's images as they were in
+  the live version or wants them all gone, and the live version's icon is an SVG the directory no
+  longer accepts, so the icon file is removed; the listing's icon is set in the directory itself.
+
 ## 0.9.7
 
 - Installing the CLI is a one-time step you start. The Claude plugin directory refused 0.9.6
@@ -32,7 +38,7 @@
   version folder. Every skill names that path instead of the launcher.
 - ffprobe is no longer downloaded. Setup asks for it as an optional install, with the package
   manager's line for the system; uploads work without it, unestimated.
-- The icon is a PNG. A version folder from an earlier plugin under `~/.starzero/bin/` is yours to
+- A version folder from an earlier plugin under `~/.starzero/bin/` is yours to
   delete.
 
 ## 0.9.4
